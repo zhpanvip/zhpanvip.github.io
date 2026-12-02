@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picon Burn 隐私政策</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e3e6;--code-bg:#f2f2f5;--link:#0a84ff}
+@media(prefers-color-scheme:dark){:root{--bg:#1e1e20;--fg:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3e;--code-bg:#2c2c30;--link:#0a84ff}}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 20px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.top a{color:var(--link);text-decoration:none;font-size:14px}
+.top a:hover{text-decoration:underline}
+h1{font-size:30px;line-height:1.3;margin:0 0 24px;font-weight:700;letter-spacing:-.3px}
+h2{font-size:20px;line-height:1.4;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:650}
+p{margin:0 0 16px}
+strong{font-weight:650}
+code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:.88em;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:650}
+tr:nth-child(even) td{background:var(--code-bg)}
+ul{margin:0 0 16px;padding-left:24px}
+li{margin:6px 0}
+.meta{color:var(--muted);font-size:14px;margin:0 0 24px}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/privacy/picon-burn/en/">English</a></div>
+<h1>Picon Burn 隐私政策</h1>
+<p>版本：v1.0<br>生效日期：2026 年 12 月 2 日<br>更新日期：2026 年 12 月 2 日</p>
+<p>Picon Burn（以下简称&quot;本应用&quot;）是一款在您的 Mac 电脑上本地运行的光盘刻录工具。我们重视您的隐私。本政策说明本应用如何处理信息。</p>
+<h2 id="一、总览">一、总览</h2>
+<p><strong>本应用不收集、不上传、不向我们的服务器存储任何个人信息。</strong> 本应用无账户系统，未接入任何第三方统计、广告或分析 SDK，不请求网络访问权限。您的文件处理、刻录与校验均在本机完成。</p>
+<h2 id="二、各类信息的处理方式">二、各类信息的处理方式</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>涉及的信息</th>
+<th>处理方式</th>
+<th>是否上传</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待刻录内容</td>
+<td>您通过系统文件选择器选取的文件</td>
+<td>仅在本机读取并写入光盘，不复制到任何服务器</td>
+<td>否</td>
+</tr>
+<tr>
+<td>光驱与盘片识别</td>
+<td>光驱型号、盘片类型、IORegistry 节点 ID</td>
+<td>仅用于本机识别设备和判断可执行的操作</td>
+<td>否</td>
+</tr>
+<tr>
+<td>诊断日志</td>
+<td>应用版本、macOS 版本、上述设备与盘片信息</td>
+<td>写入本机日志；仅在您主动导出并自行发送时才会离开您的设备</td>
+<td>否（默认）</td>
+</tr>
+<tr>
+<td>购买与订阅</td>
+<td>购买状态</td>
+<td>由 Apple 处理，本应用仅读取购买状态以判断功能权限，不记录您的 Apple 账户信息</td>
+<td>否</td>
+</tr>
+<tr>
+<td>帮助与反馈</td>
+<td>您自行填写的邮件内容（预填应用版本与 macOS 版本）</td>
+<td>通过 <code>mailto:</code> 跳转您设备上的邮件应用，由您自主撰写并决定是否发送</td>
+<td>否（由您自主发起）</td>
+</tr>
+</tbody></table>
+<p>上表中的 IORegistry 节点 ID 是操作系统为本机硬件节点分配的临时标识符，不与自然人关联，重启或设备变化后可能改变。</p>
+<h2 id="三、信息的使用目的">三、信息的使用目的</h2>
+<p>本应用使用上述本机信息的唯一目的是：完成刻录、追加、擦除、校验等本地功能，诊断刻录问题，以及在您主动反馈时提供技术支持。我们不会将这些信息用于画像、广告推送或其他与上述目的无关的用途。</p>
+<h2 id="四、共享、转让与公开披露">四、共享、转让与公开披露</h2>
+<p>本应用不向任何第三方共享、转让或公开披露您的信息。本应用未嵌入第三方 SDK；购买与订阅由 Apple 在其平台内处理，遵循 Apple 自身的隐私政策。</p>
+<h2 id="五、保存期限">五、保存期限</h2>
+<ul>
+<li>本应用不向我们的服务器保存任何信息。</li>
+<li>诊断日志保存在您的设备上，由您自行管理，可随时删除。</li>
+<li>您通过邮件主动发送的反馈内容，我们仅在解决您所反馈问题的必要期限内保留，问题解决后删除，不用于其他目的。</li>
+</ul>
+<h2 id="六、您的权利">六、您的权利</h2>
+<p>本应用不持有您的个人信息。如您对本政策或我们的信息处理有任何疑问、意见或需要行使相关权利，请通过第九节的邮箱联系我们，我们将在合理期限内回复。</p>
+<h2 id="七、未成年人保护">七、未成年人保护</h2>
+<p>本应用非面向未满十四周岁的未成年人。未成年人如需使用，应在监护人陪同下进行。</p>
+<h2 id="八、政策更新">八、政策更新</h2>
+<p>本政策如有变更，将在本页面更新并标注修订日期。请在更新后留意最新版本。</p>
+<h2 id="九、联系我们">九、联系我们</h2>
+<ul>
+<li>开发者：zhangpan</li>
+<li>反馈邮箱：<a href="mailto:&#x70;&#105;&#x63;&#x6f;&#x6e;&#x2e;&#x72;&#x65;&#x61;&#x63;&#x68;&#x40;&#102;&#x6f;&#x78;&#109;&#x61;&#x69;&#x6c;&#x2e;&#99;&#111;&#109;">&#x70;&#105;&#x63;&#x6f;&#x6e;&#x2e;&#x72;&#x65;&#x61;&#x63;&#x68;&#x40;&#102;&#x6f;&#x78;&#109;&#x61;&#x69;&#x6c;&#x2e;&#99;&#111;&#109;</a></li>
+</ul>
+
+<div class="foot">Picon Burn &middot; <a href="/privacy/picon-burn/en/">English</a></div>
+</div>
+</body>
+</html>

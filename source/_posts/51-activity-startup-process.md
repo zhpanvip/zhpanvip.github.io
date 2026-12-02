@@ -21,7 +21,7 @@ categories:
 
 ```Java
 Intent intent = new Intent(this, TestActivity.class);
-        startActivity(intent);
+startActivity(intent);
 ```
 两行看似简单的代码，实际上经历了与 system_service 进程的数次互相调用，才成功启动了一个 Activity。为方便理解，后文中我们把启动 Activity 的进程称为客户端，把 system_server 进程称为服务端。
 
@@ -35,42 +35,42 @@ startActivity 的操作是由客户端发起的，因此当前的代码执行在
 
     ActivityThread mMainThread;
 
-@Override
-public void startActivity(Intent intent) {
+    @Override
+    public void startActivity(Intent intent) {
         this.startActivity(intent, null);
-        }
-
-@Override
-public void startActivity(Intent intent, @Nullable Bundle options) {
+    }
+    
+    @Override
+    public void startActivity(Intent intent, @Nullable Bundle options) {
         getAutofillClientController().onStartActivity(intent, mIntent);
         if (options != null) {
-        startActivityForResult(intent, -1, options);
+            startActivityForResult(intent, -1, options);
         } else {
-        // Note we want to go through this call for compatibility with
-        // applications that may have overridden the method.
-        startActivityForResult(intent, -1);
+            // Note we want to go through this call for compatibility with
+            // applications that may have overridden the method.
+            startActivityForResult(intent, -1);
         }
-        }
+    }
 
-public void startActivityForResult(@RequiresPermission Intent intent, int requestCode,
-@Nullable Bundle options) {
+    public void startActivityForResult(@RequiresPermission Intent intent, int requestCode,
+            @Nullable Bundle options) {
         if (mParent == null) {
-        options = transferSpringboardActivityOptions(options);
-        Instrumentation.ActivityResult ar =
-        mInstrumentation.execStartActivity(
-        this, mMainThread.getApplicationThread(), mToken, this,
-        intent, requestCode, options);
-        if (ar != null) {
-        mMainThread.sendActivityResult(
-        mToken, mEmbeddedID, requestCode, ar.getResultCode(),
-        ar.getResultData());
-        }
-        // ...
+            options = transferSpringboardActivityOptions(options);
+            Instrumentation.ActivityResult ar =
+                mInstrumentation.execStartActivity(
+                    this, mMainThread.getApplicationThread(), mToken, this,
+                    intent, requestCode, options);
+            if (ar != null) {
+                mMainThread.sendActivityResult(
+                    mToken, mEmbeddedID, requestCode, ar.getResultCode(),
+                    ar.getResultData());
+            }
+            // ...
 
         } else {
-        // ...
+            // ...
         }
-        }
+    }
 ```
 
 可以看到，`startActivity` 方法最终会调用 `startActivityForResult` 方法，这个方法的核心代码是通过 `Instrumentation` 调用了 `execStartActivity`。而 `execStartActivity` 方法中的第二个参数为 `mMainThread.getApplicationThread()`，这里的 mMainThread 即为 ActivityThread，通过 ActivityThread 获取到了 ApplicationThread，ApplicationThread 是一个 Binder 类，这个类最终会被传到服务端，在服务端作为客户端的代理来调用客户端的代码，关于这个类后文还会分析。
@@ -80,52 +80,52 @@ public void startActivityForResult(@RequiresPermission Intent intent, int reques
 ```java
 // frameworks/base/core/java/android/app/Instrumentation.java
 
-public ActivityResult execStartActivity(
-        Context who, IBinder contextThread, IBinder token, Activity target,
-        Intent intent, int requestCode, Bundle options) {
+    public ActivityResult execStartActivity(
+            Context who, IBinder contextThread, IBinder token, Activity target,
+            Intent intent, int requestCode, Bundle options) {
         IApplicationThread whoThread = (IApplicationThread) contextThread;
         Uri referrer = target != null ? target.onProvideReferrer() : null;
         if (referrer != null) {
-        intent.putExtra(Intent.EXTRA_REFERRER, referrer);
+            intent.putExtra(Intent.EXTRA_REFERRER, referrer);
         }
-
+        
         // ...
-
+        
         try {
-        intent.migrateExtraStreamToClipData(who);
-        intent.prepareToLeaveProcess(who);
-        // 通过 ActivityTaskManager 获取 Service 来启动 Activity
-        int result = ActivityTaskManager.getService().startActivity(whoThread,
-        who.getOpPackageName(), who.getAttributionTag(), intent,
-        intent.resolveTypeIfNeeded(who.getContentResolver()), token,
-        target != null ? target.mEmbeddedID : null, requestCode, 0, null, options);
-        notifyStartActivityResult(result, options);
-        // 检查 Activity 的启动结果，例如是否在 AndroidManifest 文件中注册，没有则抛出异常
-        checkStartActivityResult(result, intent);
+            intent.migrateExtraStreamToClipData(who);
+            intent.prepareToLeaveProcess(who);
+            // 通过 ActivityTaskManager 获取 Service 来启动 Activity
+            int result = ActivityTaskManager.getService().startActivity(whoThread,
+                    who.getOpPackageName(), who.getAttributionTag(), intent,
+                    intent.resolveTypeIfNeeded(who.getContentResolver()), token,
+                    target != null ? target.mEmbeddedID : null, requestCode, 0, null, options);
+            notifyStartActivityResult(result, options);
+            // 检查 Activity 的启动结果，例如是否在 AndroidManifest 文件中注册，没有则抛出异常
+            checkStartActivityResult(result, intent);
         } catch (RemoteException e) {
-        throw new RuntimeException("Failure from system", e);
+            throw new RuntimeException("Failure from system", e);
         }
         return null;
-        }
+    }
 ```
 上述方法的核心代码是通过 ActivityTaskManager 获取到了一个 Service，具体是一个什么 Service 这里并不能看出来，我们继续跟进 ActivityTaskManager 的 getService 可以看到如下代码：
 
 ```java
 // frameworks/base/core/java/android/app/ActivityTaskManager.java
 
-public static IActivityTaskManager getService() {
+    public static IActivityTaskManager getService() {
         return IActivityTaskManagerSingleton.get();
-        }
+    }
 
-@UnsupportedAppUsage(trackingBug = 129726065)
-private static final Singleton<IActivityTaskManager> IActivityTaskManagerSingleton =
-        new Singleton<IActivityTaskManager>() {
-@Override
-protected IActivityTaskManager create() {
-final IBinder b = ServiceManager.getService(Context.ACTIVITY_TASK_SERVICE);
-        return IActivityTaskManager.Stub.asInterface(b);
-        }
-        };
+    @UnsupportedAppUsage(trackingBug = 129726065)
+    private static final Singleton<IActivityTaskManager> IActivityTaskManagerSingleton =
+            new Singleton<IActivityTaskManager>() {
+                @Override
+                protected IActivityTaskManager create() {
+                    final IBinder b = ServiceManager.getService(Context.ACTIVITY_TASK_SERVICE);
+                    return IActivityTaskManager.Stub.asInterface(b);
+                }
+            };
 ```
 这里可以看到 getService 获取到的是一个 IActivityTaskManager，IActivityTaskManager 是什么呢？通过搜索源码，发现它其实是一个 AIDL 类，目录为： `frameworks/base/core/java/android/app/IActivityTaskManager.aidl`，因此，IActivityTaskManager#startActivity 在这里肯定是一个跨进程的操作，到这里代码就进入了服务端进程，即 system_server 进程。
 
@@ -137,10 +137,10 @@ final IBinder b = ServiceManager.getService(Context.ACTIVITY_TASK_SERVICE);
 
 public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
     // ...
-
+    
     private ActivityStartController mActivityStartController;
 
-    @Override
+   @Override
     public final int startActivity(IApplicationThread caller, String callingPackage,
             String callingFeatureId, Intent intent, String resolvedType, IBinder resultTo,
             String resultWho, int requestCode, int startFlags, ProfilerInfo profilerInfo,
@@ -149,8 +149,8 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
                 resultTo, resultWho, requestCode, startFlags, profilerInfo, bOptions,
                 UserHandle.getCallingUserId());
     }
-
-    @Override
+    
+   @Override
     public int startActivityAsUser(IApplicationThread caller, String callingPackage,
             String callingFeatureId, Intent intent, String resolvedType, IBinder resultTo,
             String resultWho, int requestCode, int startFlags, ProfilerInfo profilerInfo,
@@ -186,7 +186,7 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
                 .setUserId(userId)
                 .execute();
 
-    }
+    } 
 }
 
 ```
@@ -198,15 +198,15 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
 ```Java
      ActivityStartController getActivityStartController() {
         return mActivityStartController;
-        }
+    }
 ```
 接着调用了 ActivityStartController 的 obtainStarter，代码如下：
 
 ```java
 /// ActivityStartController
 ActivityStarter obtainStarter(Intent intent, String reason) {
-        return mFactory.obtain().setIntent(intent).setReason(reason);
-        }
+    return mFactory.obtain().setIntent(intent).setReason(reason);
+}
 ```
 obtainStarter 返回的是一个 ActivityStarter 对象，忽略相关参数的配置，我们直接看 ActivityStarter 的 execute 方法，源码如下：
 
@@ -215,26 +215,26 @@ obtainStarter 返回的是一个 ActivityStarter 对象，忽略相关参数的�
 
 private final ActivityTaskSupervisor mSupervisor;
 
-        int execute() {
+int execute() {
         try {
-        onExecutionStarted();
+            onExecutionStarted();
 
-        // ... 
+            // ... 
 
-        int res;
-synchronized (mService.mGlobalLock) {
-        // ...
+            int res;
+            synchronized (mService.mGlobalLock) {
+                // ...
+                
+                res = executeRequest(mRequest);
 
-        res = executeRequest(mRequest);
-
-        // ...
-        }
-        return getExternalResult(res);
-        }
+                // ...
+                }
+                return getExternalResult(res);
+            }
         } finally {
-        onExecutionComplete();
+            onExecutionComplete();
         }
-        }
+    }
 ```
 `execute` 方法又调用了 `executeRequest` 方法，源码如下：
 
@@ -244,39 +244,39 @@ synchronized (mService.mGlobalLock) {
 
 private int executeRequest(Request request) {
 
-// ... 省略参数初始化及权限校验
+        // ... 省略参数初始化及权限校验
 
-final ActivityRecord r = new ActivityRecord.Builder(mService)
-        .setCaller(callerApp)
-        .setLaunchedFromPid(callingPid)
-        .setLaunchedFromUid(callingUid)
-        .setLaunchedFromPackage(callingPackage)
-        .setLaunchedFromFeature(callingFeatureId)
-        .setIntent(intent)
-        .setResolvedType(resolvedType)
-        .setActivityInfo(aInfo)
-        .setConfiguration(mService.getGlobalConfiguration())
-        .setResultTo(resultRecord)
-        .setResultWho(resultWho)
-        .setRequestCode(requestCode)
-        .setComponentSpecified(request.componentSpecified)
-        .setRootVoiceInteraction(voiceSession != null)
-        .setActivityOptions(checkedOptions)
-        .setSourceRecord(sourceRecord)
-        .build();
+        final ActivityRecord r = new ActivityRecord.Builder(mService)
+                .setCaller(callerApp)
+                .setLaunchedFromPid(callingPid)
+                .setLaunchedFromUid(callingUid)
+                .setLaunchedFromPackage(callingPackage)
+                .setLaunchedFromFeature(callingFeatureId)
+                .setIntent(intent)
+                .setResolvedType(resolvedType)
+                .setActivityInfo(aInfo)
+                .setConfiguration(mService.getGlobalConfiguration())
+                .setResultTo(resultRecord)
+                .setResultWho(resultWho)
+                .setRequestCode(requestCode)
+                .setComponentSpecified(request.componentSpecified)
+                .setRootVoiceInteraction(voiceSession != null)
+                .setActivityOptions(checkedOptions)
+                .setSourceRecord(sourceRecord)
+                .build();
 
         // ...
 
         mLastStartActivityResult = startActivityUnchecked(r, sourceRecord, voiceSession,
-        request.voiceInteractor, startFlags, true /* doResume */, checkedOptions,
-        inTask, inTaskFragment, restrictedBgActivity, intentGrants);
+                request.voiceInteractor, startFlags, true /* doResume */, checkedOptions,
+                inTask, inTaskFragment, restrictedBgActivity, intentGrants);
 
         if (request.outActivity != null) {
-        request.outActivity[0] = mLastStartActivityRecord;
+            request.outActivity[0] = mLastStartActivityRecord;
         }
 
         return mLastStartActivityResult;
-        }
+    }
 ```
 executeRequest 方法中的核心是实例化了 ActivityRecord，并调用 startActivityUnchecked，
 
@@ -284,27 +284,27 @@ executeRequest 方法中的核心是实例化了 ActivityRecord，并调用 star
 // frameworks/base/services/core/java/com/android/server/wm/ActivityStarter.java
 
 private int startActivityUnchecked(final ActivityRecord r, ActivityRecord sourceRecord,
-        IVoiceInteractionSession voiceSession, IVoiceInteractor voiceInteractor,
-        int startFlags, boolean doResume, ActivityOptions options, Task inTask,
-        TaskFragment inTaskFragment, boolean restrictedBgActivity,
-        NeededUriGrants intentGrants) {
-
+            IVoiceInteractionSession voiceSession, IVoiceInteractor voiceInteractor,
+            int startFlags, boolean doResume, ActivityOptions options, Task inTask,
+            TaskFragment inTaskFragment, boolean restrictedBgActivity,
+            NeededUriGrants intentGrants) {
+        
         try {
-        mService.deferWindowLayout();
-        try {
-        result = startActivityInner(r, sourceRecord, voiceSession, voiceInteractor,
-        startFlags, doResume, options, inTask, inTaskFragment, restrictedBgActivity,
-        intentGrants);
+            mService.deferWindowLayout();
+            try {
+                result = startActivityInner(r, sourceRecord, voiceSession, voiceInteractor,
+                        startFlags, doResume, options, inTask, inTaskFragment, restrictedBgActivity,
+                        intentGrants);
+            } finally {
+                // ...
+            }
         } finally {
-        // ...
-        }
-        } finally {
-        mService.continueWindowLayout();
+            mService.continueWindowLayout();
         }
         postStartActivityProcessing(r, result, startedActivityRootTask);
 
         return result;
-        }`java
+    }`java
 
 ```
 `startActivityUnchecked` 方法中又调用了 `startActivityInner`，源码如下：
@@ -314,59 +314,59 @@ private int startActivityUnchecked(final ActivityRecord r, ActivityRecord source
 
 private final RootWindowContainer mRootWindowContainer;
 
-        int startActivityInner(final ActivityRecord r, ActivityRecord sourceRecord,
-        IVoiceInteractionSession voiceSession, IVoiceInteractor voiceInteractor,
-        int startFlags, boolean doResume, ActivityOptions options, Task inTask,
-        TaskFragment inTaskFragment, boolean restrictedBgActivity,
-        NeededUriGrants intentGrants) {
+int startActivityInner(final ActivityRecord r, ActivityRecord sourceRecord,
+            IVoiceInteractionSession voiceSession, IVoiceInteractor voiceInteractor,
+            int startFlags, boolean doResume, ActivityOptions options, Task inTask,
+            TaskFragment inTaskFragment, boolean restrictedBgActivity,
+            NeededUriGrants intentGrants) {
         setInitialState(r, options, inTask, inTaskFragment, doResume, startFlags, sourceRecord,
-        voiceSession, voiceInteractor, restrictedBgActivity);
-
+                voiceSession, voiceInteractor, restrictedBgActivity);
+                
         // 处理 Intent 中携带的 flags
         computeLaunchingTaskFlags();
-
+        
         // 获取启动 Activity 的任务栈，这里即获取 MainActivity 所在的任务栈 
         computeSourceRootTask();
+        
+        // ...
+        
+        // 查找可用的任务栈
+        final Task reusedTask = getReusableTask();
 
-// ...
-
-// 查找可用的任务栈
-final Task reusedTask = getReusableTask();
-
-// ...
-
-// 如果 reusedTask 不空，则使用 reusedTask 任务栈，否则寻找目标任务栈
-final Task targetTask = reusedTask != null ? reusedTask : computeTargetTask();
-// 目标任务栈为空，则标记为使用新任务栈，需要新建任务栈
-final boolean newTask = targetTask == null;
-
+        // ...
+        
+        // 如果 reusedTask 不空，则使用 reusedTask 任务栈，否则寻找目标任务栈
+        final Task targetTask = reusedTask != null ? reusedTask : computeTargetTask();
+        // 目标任务栈为空，则标记为使用新任务栈，需要新建任务栈
+        final boolean newTask = targetTask == null;
+        
         mTargetTask = targetTask;
 
         computeLaunchParams(r, sourceRecord, targetTask);
 
-
+        
         if (newTask) {
-// 创建一个新的任务栈
-final Task taskToAffiliate = (mLaunchTaskBehind && mSourceRecord != null)
-        ? mSourceRecord.getTask() : null;
-        // 将 Activity 放入新建的任务栈        
-        setNewTask(taskToAffiliate);
+            // 创建一个新的任务栈
+            final Task taskToAffiliate = (mLaunchTaskBehind && mSourceRecord != null)
+                    ? mSourceRecord.getTask() : null;
+            // 将 Activity 放入新建的任务栈        
+            setNewTask(taskToAffiliate);
         } else if (mAddingToTask) {
-        // 加入已有的任务栈
-        addOrReparentStartingActivity(targetTask, "adding to task");
+            // 加入已有的任务栈
+            addOrReparentStartingActivity(targetTask, "adding to task");
         }
 
         // ...
-
+       
         if (mDoResume) {
-        // ...
-        mRootWindowContainer.resumeFocusedTasksTopActivities(
-        mTargetRootTask, mStartActivity, mOptions, mTransientLaunch);
+                // ...
+                mRootWindowContainer.resumeFocusedTasksTopActivities(
+                        mTargetRootTask, mStartActivity, mOptions, mTransientLaunch);
+            }
         }
-        }
-
+        
         return START_SUCCESS;
-        }
+    }
 
 ```
 startActivityInner 方法中的代码比较复杂。经过了简化处理后，可以看到这个方法里主要是处理任务栈相关的逻辑，如果找到可用的任务栈则直接使用这个任务栈，如果没有找到，则新建一个任务栈。 在完成任务栈的处理之后通过`mRootWindowContainer.resumeFocusedTasksTopActivities`继续 Activity 的启动流程，这里的 mRootWindowContainer 是 RootWindowContainer 的实例，resumeFocusedTasksTopActivities 代码如下：
@@ -1197,7 +1197,55 @@ private Activity performLaunchActivity(ActivityClientRecord r, Intent customInte
     }
 
 ```
-上述方法中首先获取 Activity 的 title 以及 Configuration 等相关参数，然后再次调用 Activity 的 attach 方法，并将这些参数传入。接着通过 Instrumentation 执行了 Activity 的 performCreate 方法，代码如下:
+上述方法中首先获取 Activity 的 title 以及 Configuration 等相关参数，然后再次调用 Activity 的 attach 方法，并将这些参数传入。attach 方法中主要做了初始化 PhoneWindow 的一些操作，代码如下：
+
+
+```java
+// frameworks/base/core/java/android/app/Activity.java
+
+final void attach(Context context, ActivityThread aThread,
+            Instrumentation instr, IBinder token, int ident,
+            Application application, Intent intent, ActivityInfo info,
+            CharSequence title, Activity parent, String id,
+            NonConfigurationInstances lastNonConfigurationInstances,
+            Configuration config, String referrer, IVoiceInteractor voiceInteractor,
+            Window window, ActivityConfigCallback activityConfigCallback, IBinder assistToken,
+            IBinder shareableActivityToken) {
+        attachBaseContext(context);
+
+        mFragments.attachHost(null /*parent*/);
+        // 实例化 PhoneWindow，Activity 中持有 PhoneWindow
+        mWindow = new PhoneWindow(this, window, activityConfigCallback);
+        mWindow.setWindowControllerCallback(mWindowControllerCallback);
+        // 将 Activity 自身设置到 PhoneWindow
+        mWindow.setCallback(this);
+        mWindow.setOnWindowDismissedCallback(this);
+        mWindow.getLayoutInflater().setPrivateFactory(this);
+        
+        // ...
+        
+        // PhoneWindow 关联 WindowManager
+        mWindow.setWindowManager(
+                (WindowManager)context.getSystemService(Context.WINDOW_SERVICE),
+                mToken, mComponent.flattenToString(),
+                (info.flags & ActivityInfo.FLAG_HARDWARE_ACCELERATED) != 0);
+        if (mParent != null) {
+            mWindow.setContainer(mParent.getWindow());
+        }
+        // Activity 中持有 WindowManager
+        mWindowManager = mWindow.getWindowManager();
+        mCurrentConfig = config;
+
+        mWindow.setColorMode(info.colorMode);
+        mWindow.setPreferMinimalPostProcessing(
+                (info.flags & ActivityInfo.FLAG_PREFER_MINIMAL_POST_PROCESSING) != 0);
+
+        getAutofillClientController().onActivityAttached(application);
+        setContentCaptureOptions(application.getContentCaptureOptions());
+    }
+```
+
+调用 attach 方法之后，接着通过 Instrumentation 执行了 Activity 的 performCreate 方法，代码如下:
 
 
 ```Java
