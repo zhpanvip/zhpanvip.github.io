@@ -37,174 +37,117 @@ li{margin:6px 0}
 <div class="wrap">
 <div class="top"><a href="/privacy/picon/">中文</a></div>
 <h1>Picon Privacy Policy</h1>
-<p>Version: v1.0<br>Effective Date: December 25, 2026<br>Last Updated: December 25, 2026</p>
-<p>Picon (the &quot;App&quot;) is a utility that runs locally on your Mac for browsing and organizing images and videos, viewing local folders and archives, accessing MTP devices (such as Android phones) over USB to back up or transfer files, managing tags and favorites, setting wallpapers, converting and lightly editing images, and offering Premium subscriptions through the Apple App Store. We respect your privacy. This policy explains how the App handles information.</p>
+<p>Version: v1.1<br>Effective Date: December 25, 2026<br>Last Updated: December 25, 2026</p>
+<p>Picon (the &quot;App&quot;) is a utility that runs locally on your Mac for browsing and organizing images and videos and transferring files to and from devices. We respect your privacy. This policy explains how the App handles information.</p>
 <h2 id="1-overview">1. Overview</h2>
 <p><strong>The App does not collect, upload, or store any personal information on our servers.</strong></p>
 <ul>
 <li>The App has no account system, requires no registration or login, and has no server that collects user data for the App.</li>
 <li>The App integrates no third-party advertising, analytics, crash-reporting, push-notification, or tracking SDKs. It does not track you across apps or websites, does not profile users, and does not provide targeted advertising.</li>
-<li>All file browsing, thumbnail generation, tagging and favorites, device transfers and backups, format conversion, wallpaper handling, and entitlement checks take place on your Mac.</li>
-<li>The App processes content only when you choose files, folders, archives, or devices. MTP devices are accessed directly over USB, not through the internet or cloud services.</li>
-<li>Purchases and subscriptions are processed by Apple on its own platform. The App only reads purchase and entitlement status.</li>
+<li>File browsing, thumbnail generation, favorites and tags, device transfers and backups, format conversion, wallpaper setup, and entitlement checks all run on your Mac.</li>
+<li>The App processes content only when you choose files, folders, or archives, or connect a device. MTP devices are accessed directly over USB, not through the internet or cloud services.</li>
+<li>Purchases and subscriptions are processed by Apple. The App only reads purchase and entitlement status.</li>
 </ul>
-<h2 id="2-features-and-information-involved">2. Features and Information Involved</h2>
+<h2 id="2-features-and-information-handling">2. Features and Information Handling</h2>
 <table>
 <thead>
 <tr>
-<th>Feature / Situation</th>
+<th>Feature</th>
 <th>Information involved</th>
-<th>How it is handled and why</th>
-<th>Uploaded or shared?</th>
+<th>How it is handled</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Browsing local media and archives</td>
-<td>Files, folders, and archive entries you select through the system file picker, drag and drop, or Recents; file name, path, format, size, creation/modification dates, image or video content, and metadata contained in the files (such as EXIF capture time, camera/lens model, exposure settings, GPS coordinates, and video codec, duration, and dimensions)</td>
-<td>Read, decoded, displayed, and cached only on your Mac for browsing and preview</td>
-<td>No</td>
+<td>Files, folders, and archive contents you choose or open, plus basic file information and embedded metadata (such as capture time, camera model, and GPS coordinates)</td>
+<td>Read, decoded, and cached only on your Mac for browsing and preview; never uploaded</td>
 </tr>
 <tr>
 <td>Favorites, tags, and My Files</td>
-<td>File path, name, format, size, creation/modification dates; volume UUID, file inode, or security-scoped bookmark used to relocate files; tag names, colors, and file associations; favorite/tag timestamps and ordering</td>
-<td>Stored in a local SQLite database and local preferences for favorites, tag filtering, and the recents list. Volume UUIDs and inodes are used only for local file identification, not for tracking</td>
-<td>No</td>
+<td>File paths and local file identifiers, tag names and colors, favorite and sorting information</td>
+<td>Stored in the App&#39;s local database and preferences for favorites, tag filtering, and the recents list</td>
 </tr>
 <tr>
 <td>Image/video editing and format conversion</td>
-<td>Media content you explicitly act on, along with crop, resize, rotate, flip, or conversion settings (e.g., PNG, JPEG, WebP, SVG to PNG), plus temporary files produced during processing</td>
-<td>Processed only on your Mac. Output is written to the location you choose, or overwrites the original only after your explicit confirmation. Temporary files stay in the app container and are cleaned up after the task or on the next launch</td>
-<td>No</td>
+<td>Media you explicitly edit or convert and processing settings</td>
+<td>Processed only on your Mac and written to the location you choose; temporary files are cleaned up after the task or on the next launch</td>
 </tr>
 <tr>
-<td>MTP device browsing, transfer, and automatic backup</td>
-<td>Device vendor, model, serial number, and VID/PID read over USB (used to derive a local device ID); storage names, folder and file listings, file contents, sizes, and modification dates; backup rules, destination folder bookmarks and paths, backup records, transfer/backup history and error summaries; device thumbnail and video streaming caches</td>
-<td>The App communicates with the device directly over USB on your Mac. Files move only between your device and your Mac (or the backup folder you choose, by default <code>~/Pictures/Picon</code>). Device IDs and backup records are stored locally to remember devices, enable incremental backups, and resume transfers. Files on the device are deleted only after you confirm</td>
-<td>No</td>
+<td>MTP device browsing, transfer, and backup</td>
+<td>Device vendor, model, serial number, and similar details read over USB (used to derive a local device ID), plus folders, files, backup rules, and records you create on the device</td>
+<td>Transferred locally over USB only; backups are saved by default to <code>~/Pictures/Picon</code>; files on the device are deleted only after you confirm</td>
 </tr>
 <tr>
 <td>Setting wallpaper</td>
-<td>The tag or favorites collection you choose and its images, owning collection name and identifier, current wallpaper state, and the path of the original desktop wallpaper (so &quot;remove wallpaper&quot; can restore it)</td>
-<td>Up to 30 images are copied into the App&#39;s local data directory (<code>Application Support</code>), the system wallpaper API is called, and the state is recorded locally</td>
-<td>No</td>
+<td>Images you select, the tag or favorites collection they belong to, and the previous desktop wallpaper path</td>
+<td>Images are copied to the App&#39;s local data directory and set via the system API; the record is used to restore the previous wallpaper</td>
 </tr>
 <tr>
 <td>Premium purchases and subscriptions</td>
-<td>Product identifiers (monthly/yearly/lifetime), prices and trial eligibility, transaction and entitlement status, subscription expiry date</td>
-<td>Provided by Apple StoreKit and read only to determine feature access and display plans. The latest expiry timestamp is cached locally in preferences. Apple handles payment, account, renewal, and refunds; the App does not receive your Apple ID, card number, or billing details</td>
-<td>No (processed by Apple under its privacy policy)</td>
+<td>Product identifiers, prices and trial eligibility, transaction and entitlement status, expiry date</td>
+<td>Provided by Apple StoreKit and read only to determine feature access and display plans; the App does not receive your Apple ID, card number, or billing details</td>
 </tr>
 <tr>
-<td>App settings</td>
-<td>Language, appearance theme, thumbnail and playback preferences, default-app toggle, whether to show all device files, cache-clear results, etc.</td>
-<td>Stored in local preferences (UserDefaults) to remember your choices</td>
-<td>No</td>
-</tr>
-<tr>
-<td>Local diagnostic and performance logs</td>
-<td>Performance timings, scan batch counts, device connection error summaries, and similar information that may include device identifiers or error descriptions</td>
-<td>Written to macOS Unified Logging for local troubleshooting and performance analysis only; not exported or uploaded</td>
-<td>No</td>
+<td>App settings and diagnostic logs</td>
+<td>Language, appearance, thumbnail and playback preferences, etc.; performance timings and error summaries</td>
+<td>Settings are stored in local preferences; diagnostic logs are written to system unified logging for local troubleshooting only and are not exported or uploaded</td>
 </tr>
 <tr>
 <td>Contacting us</td>
 <td>Email address, message content, and attachments you send voluntarily</td>
 <td>Used only to respond to your questions, feedback, or rights requests</td>
-<td>No (initiated by you)</td>
 </tr>
 </tbody></table>
 <p>Notes:</p>
 <ol>
-<li>Some media files contain metadata such as GPS coordinates. The App reads and displays this only locally when you open Image Info; it is never uploaded or used for location tracking. When you edit, convert, or export a file, the output may preserve or rewrite the original metadata. Whether to share the output is up to you.</li>
-<li>The MTP device identifier is composed of the device vendor, model, serial number, and VID/PID and is stored only locally to distinguish known devices. You can right-click a device in the sidebar and choose Remove Device to delete that record; the device itself is unaffected.</li>
-<li>File attributes such as size and timestamps are used only for local sorting, cache invalidation, incremental backup, and display.</li>
+<li>Images and videos may contain metadata such as GPS coordinates. The App reads it locally only when you view or process a file; it is never uploaded or used for location tracking. Converted, edited, or exported files may retain the original metadata, so please check before sharing.</li>
+<li>When you connect an MTP device, the App reads details such as the device vendor, model, and serial number to create a local device ID used only to remember the device. You can right-click the device in the sidebar and choose Remove Device to delete that record; the device itself is unaffected.</li>
 </ol>
-<h2 id="3-system-permissions-and-capabilities">3. System Permissions and Capabilities</h2>
+<h2 id="3-system-permissions-and-local-capabilities">3. System Permissions and Local Capabilities</h2>
 <table>
 <thead>
 <tr>
 <th>Permission / capability</th>
-<th>When it is used</th>
-<th>Details</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>User-selected file and folder access</td>
-<td>Opening, browsing, editing, converting, or exporting files/folders you choose</td>
-<td>Granted through the system file picker or drag and drop. The App saves security-scoped bookmarks only to remember authorized folders; bookmarks stay on your Mac</td>
-</tr>
-<tr>
-<td>Pictures folder read/write</td>
-<td>Default automatic-backup destination <code>~/Pictures/Picon</code></td>
-<td>If you choose a backup destination elsewhere, the system picker grants access separately</td>
-</tr>
-<tr>
-<td>USB device access</td>
-<td>Browsing, transferring, and backing up MTP devices (such as Android phones) connected over USB</td>
-<td>Used only for the connected device; no other USB devices are accessed</td>
-</tr>
-<tr>
-<td>Local WebView rendering</td>
-<td>Rendering animated SVG locally</td>
-<td>Uses a non-persistent data store, disables scripts, and blocks http/https/file/ftp loads and external connections. No cookies, browsing history, or web caches are retained</td>
-</tr>
-<tr>
-<td>App Sandbox</td>
-<td>Restricts the App to its own container and user-authorized files</td>
-<td>macOS App Sandbox is enabled</td>
-</tr>
-</tbody></table>
-<p>The App does not request or use camera, microphone, location, contacts, calendar, Photos library, Bluetooth, local network, or notification permissions, and does not read text or images from the clipboard; it only receives file URLs from the drag session when you drag and drop files.</p>
-<h2 id="4-sharing-transfer-and-public-disclosure">4. Sharing, Transfer, and Public Disclosure</h2>
-<ul>
-<li>The App does not share, transfer, or publicly disclose your information to any third party, and we do not hold files or records stored on your device.</li>
-<li>The App embeds no third-party data-collection SDKs. All file processing and device communication happen locally.</li>
-<li>Purchases, subscriptions, restore purchase, subscription management, and the Terms of Use page are provided by Apple and governed by Apple&#39;s privacy policy. When you click links such as Privacy Policy, Terms of Use, or Manage Subscription, the page opens in your default browser.</li>
-<li>We will not provide information except as required by laws and regulations or by competent authorities in accordance with the law (and we hold no user personal information that could be provided).</li>
-</ul>
-<h2 id="5-third-party-components-and-apple-services">5. Third-Party Components and Apple Services</h2>
-<p>The following local components implement App features. They run only on your Mac and do not report data to us or any third party:</p>
-<table>
-<thead>
-<tr>
-<th>Component</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>GRDB / SQLite</td>
-<td>Local database for favorites, tags, backup records, and wallpaper state</td>
+<td>User-selected file and folder access</td>
+<td>Opening, browsing, editing, converting, or exporting files you choose; system authorization records are kept locally only to remember authorized folders</td>
 </tr>
 <tr>
-<td>Lottie</td>
-<td>Local playback of Lottie / dotLottie animations</td>
+<td>Pictures folder read/write</td>
+<td>Default automatic-backup destination <code>~/Pictures/Picon</code>; if you choose another folder, the system picker grants access separately</td>
 </tr>
 <tr>
-<td>libmtp / libusb</td>
-<td>USB communication with MTP devices</td>
+<td>USB device access</td>
+<td>Access only the MTP device you connect over USB</td>
 </tr>
 <tr>
-<td>libwebp, libjpeg-turbo, libzip, libarchive / liblzma</td>
-<td>Local image encoding/decoding, lossless transforms, and archive reading</td>
+<td>Local web rendering</td>
+<td>Renders animated SVG using non-persistent storage, disabled scripts, and blocked external resource loads; no cookies, browsing history, or caches are retained</td>
 </tr>
 <tr>
-<td>WebKit</td>
-<td>Local rendering of animated SVG (with scripts disabled and external loads blocked)</td>
+<td>App Sandbox</td>
+<td>Restricts the App to its own container and content you authorize</td>
 </tr>
 </tbody></table>
-<p>Premium purchases and subscriptions use Apple StoreKit 2. Apple acts as an independent processor under its privacy policy (<a href="<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>"><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></a>).</p>
-<h2 id="6-storage-location-and-retention">6. Storage Location and Retention</h2>
+<p>The App does not request or use camera, microphone, location, contacts, calendar, Photos library, Bluetooth, local network, or notification permissions, and does not read clipboard contents; it only receives file URLs from the drag session when you drag and drop files.</p>
+<h2 id="4-sharing-transfer-and-public-disclosure">4. Sharing, Transfer, and Public Disclosure</h2>
 <ul>
-<li>The App does not store any information on our servers. All App data stays in the App&#39;s sandbox on your Mac, including:<ul>
-<li>SQLite database and local backup: <code>Application Support/cn.net.picon/Data/</code>;</li>
-<li>Preferences: system UserDefaults;</li>
-<li>Wallpaper files: <code>Application Support/cn.net.picon/Wallpaper/</code>;</li>
-<li>Thumbnail, video segment, and video streaming caches: <code>Caches/picon/</code>;</li>
-<li>Conversion and animation-preview temporary files: system temporary directory or the App container.</li>
+<li>The App does not share, transfer, or publicly disclose your information to any third party, and we do not hold files or records stored on your device.</li>
+<li>The App embeds no third-party data-collection SDKs; file processing and device communication happen locally.</li>
+<li>Purchases, subscriptions, restore purchase, subscription management, and the Terms of Use page are provided by Apple and governed by Apple&#39;s privacy policy; links open in your default browser.</li>
+<li>We will not provide information except as required by laws and regulations or by competent authorities in accordance with the law.</li>
 </ul>
-</li>
+<h2 id="5-third-party-components-and-apple-services">5. Third-Party Components and Apple Services</h2>
+<p>The App uses local open-source components for image encoding/decoding, archive reading, database storage, animation playback, and local web rendering. These components run only on your Mac and do not report data to us or any third party.</p>
+<p>Premium purchases and subscriptions use Apple StoreKit 2. Apple acts as an independent processor under its privacy policy (<a href="<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>"><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></a>).</p>
+<h2 id="6-storage-and-retention">6. Storage and Retention</h2>
+<ul>
+<li>The App does not store any information on our servers. App data is kept in the App&#39;s sandbox on your Mac, in its application data, cache, and temporary directories.</li>
 <li>Copies created by automatic backup are stored in the folder you choose (by default <code>~/Pictures/Picon</code>) and are under your control.</li>
-<li>Retention: local data is kept until you delete the relevant records in the App (for example, unfavorite, delete tags, remove a device, clear cache, or clear My Files), delete the App container, or uninstall the App. Temporary files are cleaned up after the task or on the next launch. System unified logs are managed by macOS. Emails you send are kept only as long as needed to resolve your issue and then deleted, and are not used for other purposes.</li>
+<li>Local data is kept until you delete the relevant records in the App, clear caches, delete the App container, or uninstall the App. Temporary files are cleaned up after the task or on the next launch. System unified logs are managed by macOS. Emails you send are kept only as long as needed to resolve your issue and then deleted, and are not used for other purposes.</li>
 <li>The App does not provide or transfer your personal information outside your country.</li>
 </ul>
 <h2 id="7-your-rights">7. Your Rights</h2>
@@ -212,22 +155,21 @@ li{margin:6px 0}
 <ul>
 <li>Because all App data resides on your device, you can view, modify, or delete it directly in the App: unfavorite items, delete tags or clear files from a tag, remove device records, clear My Files, clear caches in Settings, or delete the App and its container data.</li>
 <li>We do not hold your personal information on servers and therefore cannot query or recover local data remotely, but we will explain or assist with questions about this policy.</li>
-<li>To exercise your rights or ask questions, contact us at the email in Section 11. We will reply within 15 business days after receiving and verifying your request.</li>
+<li>To exercise your rights or ask questions, contact us at the email in Section 10. We will reply within 15 business days after receiving and verifying your request.</li>
 <li>If you believe our processing has harmed your lawful rights, you may complain or report to the relevant internet, market regulation, or other authorities.</li>
 </ul>
 <h2 id="8-security">8. Security</h2>
 <ul>
-<li>The App uses macOS App Sandbox and accesses only its own container and files you authorize through the system picker or drag and drop.</li>
-<li>The App has no accounts or passwords, does not transmit data to remote servers, and does not establish network connections between you and us. Device transfers are completed locally over USB.</li>
-<li>We use reasonable technical and organizational measures to protect local data, but please safeguard your Mac, system account, and backup folders. No technology can guarantee absolute security.</li>
+<li>The App uses macOS App Sandbox and accesses only its own container and content you authorize through the system picker or drag and drop.</li>
+<li>The App has no accounts or passwords, does not transmit data to remote servers, and device transfers are completed locally over USB.</li>
+<li>We use reasonable technical and organizational measures to protect local data, but please safeguard your Mac, system account, and backup folders.</li>
 </ul>
 <h2 id="9-children">9. Children</h2>
 <p>The App is a general-purpose tool, is not directed at children, and does not knowingly collect personal information from minors. Minors may use the App with the guidance of a parent or guardian.</p>
-<h2 id="10-changes-to-this-policy">10. Changes to This Policy</h2>
+<h2 id="10-changes-to-this-policy-and-contact-us">10. Changes to This Policy and Contact Us</h2>
 <p>We may update this policy as features or laws change. Updates will be posted on this page with a revised date. If a change materially affects processing purposes, methods, or scope, we will notify you prominently in the App and, where required by law, obtain your consent again.</p>
-<h2 id="11-contact-us">11. Contact Us</h2>
 <ul>
-<li>Email: <a href="mailto:&#x70;&#x69;&#99;&#111;&#110;&#x2e;&#114;&#101;&#x61;&#99;&#104;&#64;&#102;&#111;&#120;&#109;&#97;&#105;&#x6c;&#x2e;&#99;&#x6f;&#109;">&#x70;&#x69;&#99;&#111;&#110;&#x2e;&#114;&#101;&#x61;&#99;&#104;&#64;&#102;&#111;&#120;&#109;&#97;&#105;&#x6c;&#x2e;&#99;&#x6f;&#109;</a></li>
+<li>Email: <a href="mailto:&#112;&#x69;&#99;&#x6f;&#110;&#46;&#x72;&#101;&#x61;&#99;&#x68;&#64;&#x66;&#x6f;&#120;&#x6d;&#97;&#x69;&#108;&#46;&#99;&#x6f;&#109;">&#112;&#x69;&#99;&#x6f;&#110;&#46;&#x72;&#101;&#x61;&#99;&#x68;&#64;&#x66;&#x6f;&#120;&#x6d;&#97;&#x69;&#108;&#46;&#99;&#x6f;&#109;</a></li>
 <li>Applies to: Picon for macOS (including versions distributed through the Apple App Store)</li>
 </ul>
 <div class="foot">Picon &middot; <a href="/privacy/picon/">中文</a></div>
