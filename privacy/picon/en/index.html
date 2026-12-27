@@ -37,7 +37,7 @@ li{margin:6px 0}
 <div class="wrap">
 <div class="top"><a href="/privacy/picon/">中文</a></div>
 <h1>Picon Viewer Privacy Policy</h1>
-<p>Version: v1.0<br>Effective Date: December 25, 2026<br>Last Updated: December 25, 2026</p>
+<p>Version: v1.0<br>Effective Date: December 25, 2026<br>Last Updated: December 27, 2026</p>
 <p>Picon Viewer (the &quot;App&quot;) is a utility that runs locally on your Mac for browsing and organizing images and videos and transferring files to and from devices. We respect your privacy. This policy explains how the App handles information.</p>
 <h2 id="1-overview">1. Overview</h2>
 <p><strong>The App does not collect or upload your personal information and does not store App data on servers; the email address and content you provide when you contact us are used only to respond.</strong></p>
@@ -46,6 +46,7 @@ li{margin:6px 0}
 <li>The App integrates no third-party advertising, analytics, crash-reporting, push-notification, or tracking SDKs. It does not track you across apps or websites, does not profile users, and does not provide targeted advertising.</li>
 <li>File browsing, thumbnail generation, favorites and tags, device transfers and backups, format conversion, wallpaper setup, and entitlement checks all run on your Mac.</li>
 <li>The App processes content only when you choose or open files, folders, or archives, connect a device, or automatically open folders you previously authorized or recently used. MTP devices are accessed directly over USB, not through the internet or cloud services.</li>
+<li>Diagnostic logs are generated and stored only on your Mac and mirrored to system unified logging. A diagnostics package is generated locally only when you actively choose Feedback and choose to send an email; it is then handed to your own email client for sending. The App never uploads it automatically.</li>
 <li>Purchases and subscriptions are processed by Apple. The App only reads purchase and entitlement status.</li>
 </ul>
 <h2 id="2-features-and-information-handling">2. Features and Information Handling</h2>
@@ -89,8 +90,8 @@ li{margin:6px 0}
 </tr>
 <tr>
 <td>App settings and diagnostic logs</td>
-<td>Language, appearance, thumbnail and playback preferences, etc.; performance timings and error summaries</td>
-<td>Settings are stored in local preferences; diagnostic logs are written to system unified logging for local troubleshooting only and are not exported or uploaded</td>
+<td>Language, appearance, thumbnail and playback preferences, etc.; performance timings and error summaries; runtime logs and crash summaries; system environment details (app version, build number, macOS version, architecture, system language, locale, time zone, physical memory, CPU count, available disk space)</td>
+<td>Settings are stored in local preferences. Logs are redacted before writing, stored in the App&#39;s sandboxed local log directory, and mirrored to system unified logging for local troubleshooting only. When you choose Feedback, a diagnostics package (redacted logs, crash summaries, environment details, and a manifest) is generated locally and handed to your email client only after you choose to send it; it is never uploaded automatically. The package contains no image files, databases, bookmarks, or membership credentials</td>
 </tr>
 <tr>
 <td>Contacting us</td>
@@ -137,9 +138,9 @@ li{margin:6px 0}
 <li>The App does not store any information on our servers. App data is kept in the App&#39;s sandbox on your Mac, in its application data, cache, and temporary directories.</li>
 <li>Copies created by automatic backup are stored in the folder you choose (by default <code>~/Pictures/Picon</code>) and are under your control.</li>
 <li>Local data is kept until you delete the relevant records in the App, clear caches, delete the App container, or uninstall the App.</li>
-<li>Temporary files are cleaned up after the task or on the next launch. System unified logs are managed by macOS.</li>
+<li>Temporary files are cleaned up after the task or on the next launch. Diagnostic logs and crash summaries are stored in the App&#39;s sandboxed log directory, with older records cleaned up automatically when capacity is exceeded. Temporary diagnostics packages are kept in the sandbox temporary directory and cleaned up on the next launch. System unified logs are managed by macOS.</li>
 <li>Emails you send are kept only as long as needed to resolve your issue and then deleted, and are not used for other purposes.</li>
-<li>The App does not transmit data to any server, and no cross-border transfer of personal information occurs.</li>
+<li>Except for emails you send voluntarily, the App does not transmit data to any server, and no cross-border transfer of personal information occurs.</li>
 </ul>
 <h2 id="7-your-rights">7. Your Rights</h2>
 <p>We comply with applicable data protection laws. To the extent provided by applicable law, you have the right to be informed about, access, copy, correct, supplement, delete, restrict processing of, and obtain an explanation of your personal information, and to lodge a complaint. If your jurisdiction (for example, mainland China, the EEA/UK, or California) grants additional rights, those rights apply.</p>
@@ -153,6 +154,7 @@ li{margin:6px 0}
 <li>The App uses macOS App Sandbox and accesses only its own container and content you authorize through the system picker or drag and drop.</li>
 <li>Animated SVG previews are rendered locally with non-persistent storage, scripts disabled, and external resource loads blocked; no cookies, browsing history, or caches are retained.</li>
 <li>The App has no accounts or passwords, does not transmit data to remote servers, and device transfers are completed locally over USB.</li>
+<li>Diagnostic logs are written to a sandboxed local log directory and are always redacted before writing. Diagnostics packages are generated locally and sent by your email client only after you take action.</li>
 <li>We use reasonable technical and organizational measures to protect local data, but please safeguard your Mac, system account, and backup folders.</li>
 </ul>
 <h2 id="9-children">9. Children</h2>

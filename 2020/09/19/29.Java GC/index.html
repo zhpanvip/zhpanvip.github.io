@@ -63,7 +63,7 @@
   </script>
   <script  src="/js/utils.js" ></script>
   <script  src="/js/color-schema.js" ></script>
-<meta name="generator" content="Hexo 5.1.1"></head>
+<meta name="generator" content="Hexo 5.4.2"></head>
 
 
 <body>
@@ -330,7 +330,8 @@
 </blockquote>
 <p>由于Region的数量要比传统的收集器的分代数量要多的多，因此G1收集器要比其它传统收集器有着更高的内存占用负担。根据相关经验，G１至少要耗费大约相当于Java堆容量10％至20%的额外内存来维持收集工作。</p>
 <p><strong>（2）能建立可预测的停顿时间模型。</strong><br>G1收集器可以有计划的避免整个Java堆进行全区域的垃圾收集。他会跟踪各个Region里面的垃圾堆积的价值大小，在后台维护一个优先列表（Collection Set 简称CSet）。并且允许用户通过-XX:MaxGCPauseMillis参数设定允许的收集停顿时间。G1根据设定的停顿时间优先处理回收价值收益最大的那些Region,这也是Garbage First名字的由来。这种使用Region划分内存空间以及有优先级堆回收方式保证了G1收集器在有限时间内可以获取尽可能高堆收集效率。但是这个停顿时间必须切合实际，如果设置得非常低，会导致每次只能回收很小的一部分内存，最终垃圾慢慢堆积，最终占满整个堆内存，导致Full GC而产生长时间的“STW”，影响了性能。<br><strong>（3）具有整合空间碎片的能力。</strong><br>G1收集器从整体来看是基于“标记-整理”算法实现的，从局部（两个Region之间）是基于“复制”算法实现的，这两种算法在执行期间都不会产生内存的空间碎片。<br><strong>（4）可以并行和并发收集。</strong><br>G1收集器的运作过程可以分为四个步骤：<br><strong>初始标记（Initial Marking）：</strong> 初始标记只会标记GC Roots能直接关联到的对象，这一阶段是需要Stop The World的，但是由于GC Roots数量有限，所以这一阶段并不会消耗太多时间。<br><strong>并发标记（Concurrent Marking）：</strong> 从GC Roots开始对堆中对象进行可达性分析，找出存活对象。并发标记阶段耗时较长，但是这一阶段是并发执行的，因此，对性能不会造成影响。<br><strong>最终标记（Final Marking）：</strong> 重新标记在并发标记阶段发生变化的对象，这一阶段是需要STW的，但耗时很短。<br><strong>筛选回收阶段（Live Data Counting And Evacuation）</strong> 负责跟新Region跟新的数据，对各个Region的回收加之和成本进行排序，根据用户所期望的停顿时间来制定回收计划。可自由选择任意多个Region构成回收集，然后把决定回收的那一部分Region的存活对象复制到空的Region中，再清理掉旧Region的全部空间。这里涉及到存活对象的移动是必须STW，由多个收集器线程并行完成。</p>
-<pre><code>G1收集器的执行过程如下图所示：</code></pre>
+<pre><code>G1收集器的执行过程如下图所示：
+</code></pre>
 <p><img src="https://raw.githubusercontent.com/zhpanvip/images/master/project/article/jvmgc/12.jpg" srcset="/img/loading.gif" alt="在这里插入图片描述"></p>
 <h4 id="3-2-ZGC收集器"><a href="#3-2-ZGC收集器" class="headerlink" title="3.2 ZGC收集器"></a>3.2 ZGC收集器</h4><p>ZGC收集器是目前为止垃圾收集器最前沿的成果，它针对的目标是大内存、低延迟的后端服务器。ZGC可以将T级别内存回收的停顿时间控制在10ms以内，并且停顿时间不会随着内存增加而增大。ZGC能有这样的成果主要得益于它使用了读屏障、染色指针、多重映射等技术，实现了可并发的标记-整理算法。</p>
 <h5 id="（1）ZGC的堆内存划分"><a href="#（1）ZGC的堆内存划分" class="headerlink" title="（1）ZGC的堆内存划分"></a><strong>（1）ZGC的堆内存划分</strong></h5><p>ZGC与G1收集器类似，都是将堆内存划分成了许多Region。但与G1不同的是，ZGC的Region区域大小是不相等的，且具有动态创建和动态销毁的特性。ZGC将Region分为大、中、小三类容量。其中，小型Region的容量固定为2MB,用于存放内存小于256k的小对象；中型Region容量固定为32MB,用于存放大小大于等于256kb但小于4M的对象；而大型Region的容量不固定，但必须是2MB的整数(N大于2)倍，用来存储大于4MB的对象。大Region容量不固定的这一特性也导致了它的内存可能比中型Region还小的情况。</p>
@@ -343,7 +344,7 @@
 <p>读屏障是JVM向应用代码插入一小段代码的技术。当应用线程从堆中读取对象引用时，就会执行这段代码。需要注意的是，仅“从堆中读取对象引用”才会触发这段代码。</p>
 </blockquote>
 <p>读屏障示例：</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java"><br>Object o = obj.FieldA   <span class="hljs-comment">// 从堆中读取引用，需要加入屏障</span><br>&lt;Load barrier&gt;<br>Object p = o  <span class="hljs-comment">// 无需加入屏障，因为不是从堆中读取引用</span><br>o.dosomething() <span class="hljs-comment">// 无需加入屏障，因为不是从堆中读取引用</span><br><span class="hljs-keyword">int</span> i =  obj.FieldB  <span class="hljs-comment">//无需加入屏障，因为不是对象引用</span><br></code></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs java"><br><span class="hljs-type">Object</span> <span class="hljs-variable">o</span> <span class="hljs-operator">=</span> obj.FieldA   <span class="hljs-comment">// 从堆中读取引用，需要加入屏障</span><br>&lt;Load barrier&gt;<br><span class="hljs-type">Object</span> <span class="hljs-variable">p</span> <span class="hljs-operator">=</span> o  <span class="hljs-comment">// 无需加入屏障，因为不是从堆中读取引用</span><br>o.dosomething() <span class="hljs-comment">// 无需加入屏障，因为不是从堆中读取引用</span><br><span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span>  obj.FieldB  <span class="hljs-comment">//无需加入屏障，因为不是对象引用</span><br></code></pre></td></tr></table></figure>
 <p>因为有读屏障在，在对象标记和转移过程中，会根据指针染色情况首先确定对象的引用地址是否满足条件，并作出相应动作。</p>
 <h5 id="（3）ZGC的并发收集过程"><a href="#（3）ZGC的并发收集过程" class="headerlink" title="（3）ZGC的并发收集过程"></a>（3）ZGC的并发收集过程</h5><p>ZGC的回收算法采用的是Mark-Compact ，它会将活着的对象都移动到另一个Region，然后整个回收掉原来的Region。ZGC的执行过程可以分为四个阶段，这四大阶段全部是可以并发执行的，但是在其中两个阶段中会有短暂的停顿。</p>
 <p><strong>并发标记(Concurrent Mark )</strong></p>
